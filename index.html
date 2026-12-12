@@ -31,43 +31,70 @@ body, h1, h2, p, span, a, input, button {
 
 .catalog {
     width: min(1100px, 100%);
-    padding: 25px 28px 30px;
+    padding: 22px 28px 30px;
     border: 4px double #c99b21;
     border-radius: 8px;
-    background: #fff;
-    box-shadow: 0 8px 25px rgba(87, 58, 8, .12);
+    background:
+        linear-gradient(125deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 252, 232, 0.18) 28%, rgba(255, 255, 255, 0.65) 52%, rgba(246, 226, 155, 0.25) 78%, rgba(255, 255, 255, 0.7) 100%),
+        linear-gradient(180deg, #fffdf4 0%, #fff8d8 24%, #fffef8 55%, #fff6d2 85%, #f3df9b 100%);
+    box-shadow: 0 8px 25px rgba(87, 58, 8, .14);
     position: relative;
     overflow: hidden;
 }
 
-.catalog::before,
-.catalog::after {
-    content: "❧";
+/* DẢI LỤA VÀNG KIM NHỎ GỌN, THANH MẢNH TRÊN CÙNG */
+.top-gold-wave {
     position: absolute;
-    color: #c69a20;
-    font-size: 38px;
-    line-height: 1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: clamp(34px, 4.6vw, 54px);
     pointer-events: none;
+    z-index: 1;
 }
 
-.catalog::before {
-    top: 5px;
-    left: 8px;
+/* HOA VĂN 4 GÓC SÁT MÉP GÓC */
+.corner-ornament {
+    position: absolute;
+    width: clamp(56px, 7.5vw, 88px);
+    height: clamp(56px, 7.5vw, 88px);
+    pointer-events: none;
+    z-index: 3;
+    filter: drop-shadow(0 1.5px 2px rgba(105, 68, 5, 0.22));
 }
 
-.catalog::after {
-    bottom: 5px;
-    right: 8px;
-    transform: rotate(180deg);
+.corner-ornament.tl {
+    top: 0;
+    left: 0;
+}
+
+.corner-ornament.tr {
+    top: 0;
+    right: 0;
+    transform: scaleX(-1);
+}
+
+.corner-ornament.bl {
+    bottom: 0;
+    left: 0;
+    transform: scaleY(-1);
+}
+
+.corner-ornament.br {
+    bottom: 0;
+    right: 0;
+    transform: scale(-1, -1);
 }
 
 /* HEADER */
 .brand {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 18px;
-    padding: 8px 8px 17px;
+    padding: 20px 8px 17px;
     border-bottom: 2px solid #d8ad35;
     margin-bottom: 22px;
     text-align: center;
@@ -119,6 +146,8 @@ body, h1, h2, p, span, a, input, button {
 
 /* SẢN PHẨM */
 .product {
+    position: relative;
+    z-index: 2;
     display: grid;
     grid-template-columns: minmax(0, 1.7fr) minmax(250px, .9fr);
     gap: 25px;
@@ -172,6 +201,8 @@ body, h1, h2, p, span, a, input, button {
 }
 
 .ornament {
+    position: relative;
+    z-index: 2;
     text-align: center;
     color: #c69a20;
     font-size: 25px;
@@ -181,18 +212,26 @@ body, h1, h2, p, span, a, input, button {
 
 /* ĐIỆN THOẠI */
 @media (max-width: 520px) {
+    .top-gold-wave {
+        height: 28px;
+    }
+
+    .corner-ornament {
+        width: 44px;
+        height: 44px;
+    }
 
     body {
         padding: 8px 5px;
     }
 
     .catalog {
-        padding: 20px 11px 24px;
+        padding: 18px 11px 24px;
     }
 
     .brand {
         gap: 9px;
-        padding-bottom: 13px;
+        padding: 16px 4px 13px;
     }
 
     .brand-logo {
@@ -259,6 +298,118 @@ body, h1, h2, p, span, a, input, button {
 
 <main class="catalog">
 
+    <!-- DẢI LỤA VÀNG KIM NHỎ GỌN -->
+    <svg class="top-gold-wave" viewBox="0 0 1100 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+            <linearGradient id="slimGoldSilk" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#dfb134"/>
+                <stop offset="18%" stop-color="#fff3ad"/>
+                <stop offset="36%" stop-color="#b47910"/>
+                <stop offset="52%" stop-color="#ffe885"/>
+                <stop offset="70%" stop-color="#a66c0b"/>
+                <stop offset="86%" stop-color="#fff19e"/>
+                <stop offset="100%" stop-color="#d7a424"/>
+            </linearGradient>
+        </defs>
+        <path d="M0,0 L1100,0 L1100,9 C845,7 685,34 550,34 C415,34 255,7 0,9 Z" fill="url(#slimGoldSilk)"/>
+        <path d="M0,11.5 C255,9.5 415,37 550,37 C685,37 845,9.5 1100,11.5" fill="none" stroke="#fff7c4" stroke-width="1.5"/>
+        <path d="M0,13.5 C255,11.5 415,39.5 550,39.5 C685,39.5 845,11.5 1100,13.5" fill="none" stroke="#c38919" stroke-width="0.9" opacity="0.75"/>
+    </svg>
+
+    <!-- HOA VĂN 4 GÓC SÁT MÉP -->
+    <div class="corner-ornament tl"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+            <linearGradient id="filigreeGold1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#9e6508"/>
+                <stop offset="28%" stop-color="#ffe988"/>
+                <stop offset="55%" stop-color="#c68917"/>
+                <stop offset="80%" stop-color="#fff2b0"/>
+                <stop offset="100%" stop-color="#b57a10"/>
+            </linearGradient>
+        </defs>
+        <path d="M0,96 C0,62 0,28 0,0 C28,0 62,0 96,0 C68,3.5 36,4.5 5.5,5.5 C4.5,36 3.5,68 0,96 Z" fill="url(#filigreeGold1)"/>
+        <path d="M4,4 C16,4 25,11 28,22 C17,21 9,14 4,4 Z" fill="#fff09b"/>
+        <path d="M4,4 C4,16 11,25 22,28 C21,17 14,9 4,4 Z" fill="url(#filigreeGold1)"/>
+        <path d="M21,4 C37,1 53,5 63,14 C69,20 69,29 61,33 C55,36 49,31 50,25 C51,21 56,21 58,24 C56,18 48,16 39,18 C31,20 27,11 21,4 Z" fill="url(#filigreeGold1)"/>
+        <path d="M58,3 C73,2 88,5 101,9 C88,10.5 76,10 66,7.5 Z" fill="#ffeb8d"/>
+        <path d="M4,21 C1,37 5,53 14,63 C20,69 29,69 33,61 C36,55 31,49 25,50 C21,51 21,56 24,58 C18,56 16,48 18,39 C20,31 11,27 4,21 Z" fill="url(#filigreeGold1)"/>
+        <path d="M3,58 C2,73 5,88 9,101 C10.5,88 10,76 7.5,66 Z" fill="#ffeb8d"/>
+        <path d="M25,25 C34,26 41,33 42,42 C37,37 31,32 25,25 Z" fill="url(#filigreeGold1)"/>
+        <path d="M25,25 C26,34 33,41 42,42 C37,37 32,31 25,25 Z" fill="#ffeb8d"/>
+        <circle cx="6" cy="6" r="2.8" fill="#fff5bf"/>
+        <circle cx="56" cy="27" r="2.4" fill="#fff4bc"/>
+        <circle cx="27" cy="56" r="2.4" fill="#fff4bc"/>
+    </svg></div>
+    <div class="corner-ornament tr"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+            <linearGradient id="filigreeGold2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#9e6508"/>
+                <stop offset="28%" stop-color="#ffe988"/>
+                <stop offset="55%" stop-color="#c68917"/>
+                <stop offset="80%" stop-color="#fff2b0"/>
+                <stop offset="100%" stop-color="#b57a10"/>
+            </linearGradient>
+        </defs>
+        <path d="M0,96 C0,62 0,28 0,0 C28,0 62,0 96,0 C68,3.5 36,4.5 5.5,5.5 C4.5,36 3.5,68 0,96 Z" fill="url(#filigreeGold2)"/>
+        <path d="M4,4 C16,4 25,11 28,22 C17,21 9,14 4,4 Z" fill="#fff09b"/>
+        <path d="M4,4 C4,16 11,25 22,28 C21,17 14,9 4,4 Z" fill="url(#filigreeGold2)"/>
+        <path d="M21,4 C37,1 53,5 63,14 C69,20 69,29 61,33 C55,36 49,31 50,25 C51,21 56,21 58,24 C56,18 48,16 39,18 C31,20 27,11 21,4 Z" fill="url(#filigreeGold2)"/>
+        <path d="M58,3 C73,2 88,5 101,9 C88,10.5 76,10 66,7.5 Z" fill="#ffeb8d"/>
+        <path d="M4,21 C1,37 5,53 14,63 C20,69 29,69 33,61 C36,55 31,49 25,50 C21,51 21,56 24,58 C18,56 16,48 18,39 C20,31 11,27 4,21 Z" fill="url(#filigreeGold2)"/>
+        <path d="M3,58 C2,73 5,88 9,101 C10.5,88 10,76 7.5,66 Z" fill="#ffeb8d"/>
+        <path d="M25,25 C34,26 41,33 42,42 C37,37 31,32 25,25 Z" fill="url(#filigreeGold2)"/>
+        <path d="M25,25 C26,34 33,41 42,42 C37,37 32,31 25,25 Z" fill="#ffeb8d"/>
+        <circle cx="6" cy="6" r="2.8" fill="#fff5bf"/>
+        <circle cx="56" cy="27" r="2.4" fill="#fff4bc"/>
+        <circle cx="27" cy="56" r="2.4" fill="#fff4bc"/>
+    </svg></div>
+    <div class="corner-ornament bl"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+            <linearGradient id="filigreeGold3" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#9e6508"/>
+                <stop offset="28%" stop-color="#ffe988"/>
+                <stop offset="55%" stop-color="#c68917"/>
+                <stop offset="80%" stop-color="#fff2b0"/>
+                <stop offset="100%" stop-color="#b57a10"/>
+            </linearGradient>
+        </defs>
+        <path d="M0,96 C0,62 0,28 0,0 C28,0 62,0 96,0 C68,3.5 36,4.5 5.5,5.5 C4.5,36 3.5,68 0,96 Z" fill="url(#filigreeGold3)"/>
+        <path d="M4,4 C16,4 25,11 28,22 C17,21 9,14 4,4 Z" fill="#fff09b"/>
+        <path d="M4,4 C4,16 11,25 22,28 C21,17 14,9 4,4 Z" fill="url(#filigreeGold3)"/>
+        <path d="M21,4 C37,1 53,5 63,14 C69,20 69,29 61,33 C55,36 49,31 50,25 C51,21 56,21 58,24 C56,18 48,16 39,18 C31,20 27,11 21,4 Z" fill="url(#filigreeGold3)"/>
+        <path d="M58,3 C73,2 88,5 101,9 C88,10.5 76,10 66,7.5 Z" fill="#ffeb8d"/>
+        <path d="M4,21 C1,37 5,53 14,63 C20,69 29,69 33,61 C36,55 31,49 25,50 C21,51 21,56 24,58 C18,56 16,48 18,39 C20,31 11,27 4,21 Z" fill="url(#filigreeGold3)"/>
+        <path d="M3,58 C2,73 5,88 9,101 C10.5,88 10,76 7.5,66 Z" fill="#ffeb8d"/>
+        <path d="M25,25 C34,26 41,33 42,42 C37,37 31,32 25,25 Z" fill="url(#filigreeGold3)"/>
+        <path d="M25,25 C26,34 33,41 42,42 C37,37 32,31 25,25 Z" fill="#ffeb8d"/>
+        <circle cx="6" cy="6" r="2.8" fill="#fff5bf"/>
+        <circle cx="56" cy="27" r="2.4" fill="#fff4bc"/>
+        <circle cx="27" cy="56" r="2.4" fill="#fff4bc"/>
+    </svg></div>
+    <div class="corner-ornament br"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+            <linearGradient id="filigreeGold4" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#9e6508"/>
+                <stop offset="28%" stop-color="#ffe988"/>
+                <stop offset="55%" stop-color="#c68917"/>
+                <stop offset="80%" stop-color="#fff2b0"/>
+                <stop offset="100%" stop-color="#b57a10"/>
+            </linearGradient>
+        </defs>
+        <path d="M0,96 C0,62 0,28 0,0 C28,0 62,0 96,0 C68,3.5 36,4.5 5.5,5.5 C4.5,36 3.5,68 0,96 Z" fill="url(#filigreeGold4)"/>
+        <path d="M4,4 C16,4 25,11 28,22 C17,21 9,14 4,4 Z" fill="#fff09b"/>
+        <path d="M4,4 C4,16 11,25 22,28 C21,17 14,9 4,4 Z" fill="url(#filigreeGold4)"/>
+        <path d="M21,4 C37,1 53,5 63,14 C69,20 69,29 61,33 C55,36 49,31 50,25 C51,21 56,21 58,24 C56,18 48,16 39,18 C31,20 27,11 21,4 Z" fill="url(#filigreeGold4)"/>
+        <path d="M58,3 C73,2 88,5 101,9 C88,10.5 76,10 66,7.5 Z" fill="#ffeb8d"/>
+        <path d="M4,21 C1,37 5,53 14,63 C20,69 29,69 33,61 C36,55 31,49 25,50 C21,51 21,56 24,58 C18,56 16,48 18,39 C20,31 11,27 4,21 Z" fill="url(#filigreeGold4)"/>
+        <path d="M3,58 C2,73 5,88 9,101 C10.5,88 10,76 7.5,66 Z" fill="#ffeb8d"/>
+        <path d="M25,25 C34,26 41,33 42,42 C37,37 31,32 25,25 Z" fill="url(#filigreeGold4)"/>
+        <path d="M25,25 C26,34 33,41 42,42 C37,37 32,31 25,25 Z" fill="#ffeb8d"/>
+        <circle cx="6" cy="6" r="2.8" fill="#fff5bf"/>
+        <circle cx="56" cy="27" r="2.4" fill="#fff4bc"/>
+        <circle cx="27" cy="56" r="2.4" fill="#fff4bc"/>
+    </svg></div>
+
     <!-- THƯƠNG HIỆU -->
     <header class="brand">
 
@@ -290,25 +441,20 @@ body, h1, h2, p, span, a, input, button {
 
     </header>
 
-
-    <!-- SẢN PHẨM 1 -->
+    <!-- SẢN PHẨM 01: Mẫu Trai Trạm -->
     <section class="product">
 
-        <img src="nhi-quai.jpg" alt="Mẫu Nhí Quai">
+        <img src="trai-tram.jpg" alt="Mẫu Trai Trạm">
 
         <div class="details">
 
-            <h2>Mẫu Nhí Quai</h2>
+            <h2>Mẫu Trai Trạm</h2>
 
-            <p>Màu: Vàng Nho Sơn Mài</p>
+            <p>Chất liệu: Gỗ Trai</p>
 
-            <p>Chất liệu: Gỗ công nghiệp MDF</p>
+            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
 
-            <p>Kích thước: Cao 65cm - Ngang 65cm - Dài 2m</p>
-
-            <p>Nắp: Nắp Bằng</p>
-
-            <p class="price">GIÁ: 2.000.000 Đ</p>
+            <p class="price">GIÁ: 19.500.000 Đ</p>
 
         </div>
 
@@ -316,25 +462,20 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 2 -->
+    <!-- SẢN PHẨM 02: Mẫu Hương Trạm -->
     <section class="product">
 
-        <img src="nho-1-cap-quai.jpg" alt="Mẫu Nhỏ 1 Cấp Quai">
+        <img src="huong-tram.jpg" alt="Mẫu Hương Trạm">
 
         <div class="details">
 
-            <h2>Mẫu Nhỏ 1 Cấp Quai</h2>
+            <h2>Mẫu Hương Trạm</h2>
 
-            <p>Màu: Vàng Nho Sơn Mài Đỏ Đen</p>
+            <p>Chất liệu: Gỗ Hương</p>
 
-            <p>Chất liệu: Gỗ công nghiệp MDF</p>
+            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
 
-            <p>Kích thước: Cao 79cm - Ngang 68cm - Dài 2m03</p>
-
-            <p>Nắp: Nắp Bằng</p>
-
-            <p class="price">GIÁ: 2.400.000 Đ</p>
+            <p class="price">GIÁ: 18.800.000 Đ</p>
 
         </div>
 
@@ -342,25 +483,20 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 3 -->
+    <!-- SẢN PHẨM 03: Mẫu Căm Xe Cẩn Ân -->
     <section class="product">
 
-        <img src="nho-1-cap-can.jpg" alt="Mẫu Nhỏ 1 Cấp Cẩn">
+        <img src="cam-xe-can-am.jpg" alt="Mẫu Căm Xe Cẩn Ân">
 
         <div class="details">
 
-            <h2>Mẫu Nhỏ 1 Cấp Cẩn</h2>
+            <h2>Mẫu Căm Xe Cẩn Ân</h2>
 
-            <p>Màu: Vàng Nho Sơn Mài Đỏ Đen</p>
+            <p>Chất liệu: Gỗ Căm Xe</p>
 
-            <p>Chất liệu: Gỗ công nghiệp MDF</p>
+            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
 
-            <p>Kích thước: Cao 79cm - Ngang 68cm - Dài 2m03</p>
-
-            <p>Nắp: Nắp Bằng</p>
-
-            <p class="price">GIÁ: 2.600.000 Đ</p>
+            <p class="price">GIÁ: 14.500.000 Đ</p>
 
         </div>
 
@@ -368,25 +504,20 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 4 -->
+    <!-- SẢN PHẨM 04: Mẫu Căm Xe Trạm -->
     <section class="product">
 
-        <img src="nho-1-cap-tranh-cong-giao.jpg" alt="Mẫu Nhỏ 1 Cấp Dán Tranh Công Giáo">
+        <img src="cam-xe-tram.jpg" alt="Mẫu Căm Xe Trạm">
 
         <div class="details">
 
-            <h2>Mẫu Nhỏ 1 Cấp Dán Tranh Công Giáo</h2>
+            <h2>Mẫu Căm Xe Trạm</h2>
 
-            <p>Màu: Trắng</p>
+            <p>Chất liệu: Gỗ Căm Xe</p>
 
-            <p>Chất liệu: Gỗ công nghiệp MDF</p>
+            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
 
-            <p>Kích thước: Cao 79cm - Ngang 68cm - Dài 2m03</p>
-
-            <p>Nắp: Nắp Bằng</p>
-
-            <p class="price">GIÁ: 2.600.000 Đ</p>
+            <p class="price">GIÁ: 13.000.000 Đ</p>
 
         </div>
 
@@ -394,25 +525,20 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 5 -->
+    <!-- SẢN PHẨM 05: Mẫu Sao Trạm -->
     <section class="product">
 
-        <img src="nho-2-cap-quai.jpg" alt="Mẫu Nhỏ 2 Cấp Quai">
+        <img src="sao-tram.jpg" alt="Mẫu Sao Trạm">
 
         <div class="details">
 
-            <h2>Mẫu Nhỏ 2 Cấp Quai</h2>
+            <h2>Mẫu Sao Trạm</h2>
 
-            <p>Màu: Vàng Nho Sơn Mài Đỏ Đen</p>
+            <p>Chất liệu: Gỗ Sao Cát</p>
 
-            <p>Chất liệu: Gỗ công nghiệp MDF</p>
+            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
 
-            <p>Kích thước: Cao 85cm - Ngang 70cm - Dài 2m05</p>
-
-            <p>Nắp: Nắp Bằng</p>
-
-            <p class="price">GIÁ: 2.500.000 Đ</p>
+            <p class="price">GIÁ: 11.000.000 Đ</p>
 
         </div>
 
@@ -420,25 +546,20 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 6 -->
+    <!-- SẢN PHẨM 06: Mẫu Sao Trạm Lục Bình -->
     <section class="product">
 
-        <img src="nho-2-cap-can.jpg" alt="Mẫu Nhỏ 2 Cấp Cẩn">
+        <img src="sao-tram-luc-binh.jpg" alt="Mẫu Sao Trạm Lục Bình">
 
         <div class="details">
 
-            <h2>Mẫu Nhỏ 2 Cấp Cẩn</h2>
+            <h2>Mẫu Sao Trạm Lục Bình</h2>
 
-            <p>Màu: Vàng Nho Sơn Mài Đỏ Đen</p>
+            <p>Chất liệu: Gỗ Sao Cát</p>
 
-            <p>Chất liệu: Gỗ công nghiệp MDF</p>
+            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
 
-            <p>Kích thước: Cao 85cm - Ngang 70cm - Dài 2m05</p>
-
-            <p>Nắp: Nắp Bằng</p>
-
-            <p class="price">GIÁ: 2.700.000 Đ</p>
+            <p class="price">GIÁ: 11.000.000 Đ</p>
 
         </div>
 
@@ -446,25 +567,20 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 7 -->
+    <!-- SẢN PHẨM 07: Mẫu Sao Trơn -->
     <section class="product">
 
-        <img src="nho-2-cap-tranh-cong-giao.jpg" alt="Mẫu Nhỏ 2 Cấp Dán Tranh Công Giáo">
+        <img src="sao-tron.jpg" alt="Mẫu Sao Trơn">
 
         <div class="details">
 
-            <h2>Mẫu Nhỏ 2 Cấp Dán Tranh Công Giáo</h2>
+            <h2>Mẫu Sao Trơn</h2>
 
-            <p>Màu: Trắng</p>
+            <p>Chất liệu: Gỗ Sao Cát</p>
 
-            <p>Chất liệu: Gỗ công nghiệp MDF</p>
+            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
 
-            <p>Kích thước: Cao 85cm - Ngang 70cm - Dài 2m05</p>
-
-            <p>Nắp: Nắp Bằng</p>
-
-            <p class="price">GIÁ: 2.700.000 Đ</p>
+            <p class="price">GIÁ: 10.000.000 Đ</p>
 
         </div>
 
@@ -472,25 +588,22 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 8 -->
+    <!-- SẢN PHẨM 08: Mẫu Xà Cừ Cẩn Âm -->
     <section class="product">
 
-        <img src="96-dong-rong.jpg" alt="Mẫu 96 Đóng Rồng">
+        <img src="xa-cu-can-am.jpg" alt="Mẫu Xà Cừ Cẩn Âm">
 
         <div class="details">
 
-            <h2>Mẫu 96 Đóng Rồng</h2>
+            <h2>Mẫu Xà Cừ Cẩn Âm</h2>
 
-            <p>Màu: Vàng Nho Sơn Mài Đỏ Đen</p>
+            <p>Màu: Vàng, Đỏ</p>
 
-            <p>Chất liệu: Gỗ công nghiệp MDF</p>
+            <p>Chất liệu: Gỗ Xà Cừ</p>
 
-            <p>Kích thước: Cao 98cm - Ngang 78cm - Dài 2m08</p>
+            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
 
-            <p>Nắp: Nắp Tròn</p>
-
-            <p class="price">GIÁ: 2.900.000 Đ</p>
+            <p class="price">GIÁ: 9.800.000 Đ</p>
 
         </div>
 
@@ -498,25 +611,20 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 9 -->
+    <!-- SẢN PHẨM 09: Mẫu Sao Trơn 1m10 -->
     <section class="product">
 
-        <img src="96-can.jpg" alt="Mẫu 96 Cẩn">
+        <img src="sao-tron-1m10.jpg" alt="Mẫu Sao Trơn 1m10">
 
         <div class="details">
 
-            <h2>Mẫu 96 Cẩn</h2>
+            <h2>Mẫu Sao Trơn 1m10</h2>
 
-            <p>Màu: Vàng Nho Sơn Mài Đỏ Đen</p>
+            <p>Chất liệu: Gỗ Sao Cát</p>
 
-            <p>Chất liệu: Gỗ công nghiệp MDF</p>
+            <p>Kích thước: Cao 1m10 - Ngang 80cm - Dài 2m08</p>
 
-            <p>Kích thước: Cao 98cm - Ngang 78cm - Dài 2m08</p>
-
-            <p>Nắp: Nắp Tròn</p>
-
-            <p class="price">GIÁ: 3.100.000 Đ</p>
+            <p class="price">GIÁ: 9.700.000 Đ</p>
 
         </div>
 
@@ -524,25 +632,22 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 10 -->
+    <!-- SẢN PHẨM 10: Mẫu Xà Cừ Trạm -->
     <section class="product">
 
-        <img src="96-tranh-cong-giao.jpg" alt="Mẫu 96 Dán Tranh Công Giáo">
+        <img src="xa-cu-tram.jpg" alt="Mẫu Xà Cừ Trạm">
 
         <div class="details">
 
-            <h2>Mẫu 96 Dán Tranh Công Giáo</h2>
+            <h2>Mẫu Xà Cừ Trạm</h2>
 
-            <p>Màu: Vàng Nho Sơn Mài</p>
+            <p>Màu: Vàng, Đỏ</p>
 
-            <p>Chất liệu: Gỗ công nghiệp MDF</p>
+            <p>Chất liệu: Gỗ Xà Cừ</p>
 
-            <p>Kích thước: Cao 98cm - Ngang 78cm - Dài 2m08</p>
+            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
 
-            <p>Nắp: Nắp Tròn</p>
-
-            <p class="price">GIÁ: 3.100.000 Đ</p>
+            <p class="price">GIÁ: 8.500.000 Đ</p>
 
         </div>
 
@@ -550,25 +655,22 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 11 -->
+    <!-- SẢN PHẨM 11: Mẫu Xà Cừ Trạm Tông Đồ -->
     <section class="product">
 
-        <img src="trung-dong-rong.jpg" alt="Mẫu Trung Đóng Rồng">
+        <img src="xa-cu-tram-tong-do.jpg" alt="Mẫu Xà Cừ Trạm Tông Đồ">
 
         <div class="details">
 
-            <h2>Mẫu Trung Đóng Rồng</h2>
+            <h2>Mẫu Xà Cừ Trạm Tông Đồ</h2>
 
-            <p>Màu: Vàng, Nho, Sơn Mài, Đỏ Đen</p>
+            <p>Màu: Vàng, Đỏ</p>
 
-            <p>Chất liệu: Gỗ công nghiệp MDF</p>
+            <p>Chất liệu: Gỗ Xà Cừ</p>
 
-            <p>Kích thước: Cao 1m05 - Ngang 76cm - Dài 2m08</p>
+            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
 
-            <p>Nắp: Nắp 3 múi tròn</p>
-
-            <p class="price">GIÁ: 3.100.000 Đ</p>
+            <p class="price">GIÁ: 8.500.000 Đ</p>
 
         </div>
 
@@ -576,25 +678,22 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 12 -->
+    <!-- SẢN PHẨM 12: Mẫu Tạp Trạm -->
     <section class="product">
 
-        <img src="trung-can.jpg" alt="Mẫu Trung Cẩn">
+        <img src="tap-tram.jpg" alt="Mẫu Tạp Trạm">
 
         <div class="details">
 
-            <h2>Mẫu Trung Cẩn</h2>
+            <h2>Mẫu Tạp Trạm</h2>
 
-            <p>Màu: Vàng, Nho, Sơn Mài, Đỏ Đen</p>
+            <p>Màu: Vàng, Đỏ</p>
 
-            <p>Chất liệu: Gỗ công nghiệp MDF</p>
+            <p>Chất liệu: Gỗ Dầu</p>
 
-            <p>Kích thước: Cao 1m05 - Ngang 76cm - Dài 2m08</p>
+            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
 
-            <p>Nắp: Nắp 3 múi tròn</p>
-
-            <p class="price">GIÁ: 3.300.000 Đ</p>
+            <p class="price">GIÁ: 7.500.000 Đ</p>
 
         </div>
 
@@ -602,25 +701,204 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 13 -->
+    <!-- SẢN PHẨM 13: Mẫu Xà Cừ Trơn -->
     <section class="product">
 
-        <img src="trung-tram.jpg" alt="Mẫu Trung Trạm">
+        <img src="xa-cu-tron.jpg" alt="Mẫu Xà Cừ Trơn">
 
         <div class="details">
 
-            <h2>Mẫu Trung Trạm</h2>
+            <h2>Mẫu Xà Cừ Trơn</h2>
+
+            <p>Màu: Vàng, Đỏ</p>
+
+            <p>Chất liệu: Gỗ Xà Cừ</p>
+
+            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
+
+            <p class="price">GIÁ: 7.500.000 Đ</p>
+
+        </div>
+
+    </section>
+
+    <div class="ornament">❧ ❦ ❧</div>
+
+    <!-- SẢN PHẨM 14: Mẫu Tạp Trạm 1m10 -->
+    <section class="product">
+
+        <img src="tap-tram-1m10.jpg" alt="Mẫu Tạp Trạm 1m10">
+
+        <div class="details">
+
+            <h2>Mẫu Tạp Trạm 1m10</h2>
+
+            <p>Màu: Vàng, Đỏ</p>
+
+            <p>Chất liệu: Gỗ Dầu</p>
+
+            <p>Kích thước: Cao 1m10 - Ngang 80cm - Dài 2m08</p>
+
+            <p class="price">GIÁ: 7.200.000 Đ</p>
+
+        </div>
+
+    </section>
+
+    <div class="ornament">❧ ❦ ❧</div>
+
+    <!-- SẢN PHẨM 15: Mẫu Xà Cừ Móng Bò -->
+    <section class="product">
+
+        <img src="xa-cu-mong-bo.jpg" alt="Mẫu Xà Cừ Móng Bò">
+
+        <div class="details">
+
+            <h2>Mẫu Xà Cừ Móng Bò</h2>
+
+            <p>Màu: Vàng, Đỏ</p>
+
+            <p>Chất liệu: Gỗ Xà Cừ</p>
+
+            <p>Kích thước: Cao 1m5 - Ngang 80cm - Dài 2m08</p>
+
+            <p class="price">GIÁ: 7.200.000 Đ</p>
+
+        </div>
+
+    </section>
+
+    <div class="ornament">❧ ❦ ❧</div>
+
+    <!-- SẢN PHẨM 16: Mẫu Tạp Trạm Nét -->
+    <section class="product">
+
+        <img src="tap-tram-net.jpg" alt="Mẫu Tạp Trạm Nét">
+
+        <div class="details">
+
+            <h2>Mẫu Tạp Trạm Nét</h2>
+
+            <p>Màu: Vàng, Đỏ</p>
+
+            <p>Chất liệu: Gỗ Dầu</p>
+
+            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
+
+            <p class="price">GIÁ: 6.800.000 Đ</p>
+
+        </div>
+
+    </section>
+
+    <div class="ornament">❧ ❦ ❧</div>
+
+    <!-- SẢN PHẨM 17: Mẫu Xà Cừ Trạm Nhỏ -->
+    <section class="product">
+
+        <img src="xa-cu-tram-nho.jpg" alt="Mẫu Xà Cừ Trạm Nhỏ">
+
+        <div class="details">
+
+            <h2>Mẫu Xà Cừ Trạm Nhỏ</h2>
+
+            <p>Chất liệu: Gỗ Xà Cừ</p>
+
+            <p>Kích thước: Cao 1m - Ngang/Dài chưa cập nhật</p>
+
+            <p class="price">GIÁ: 6.800.000 Đ</p>
+
+        </div>
+
+    </section>
+
+    <div class="ornament">❧ ❦ ❧</div>
+
+    <!-- SẢN PHẨM 18: Mẫu Tạp Cẩn Rán -->
+    <section class="product">
+
+        <img src="tap-can-ran.jpg" alt="Mẫu Tạp Cẩn Rán">
+
+        <div class="details">
+
+            <h2>Mẫu Tạp Cẩn Rán</h2>
+
+            <p>Màu: Vàng, Đỏ</p>
+
+            <p>Chất liệu: Gỗ Dầu</p>
+
+            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
+
+            <p class="price">GIÁ: 6.500.000 Đ</p>
+
+        </div>
+
+    </section>
+
+    <div class="ornament">❧ ❦ ❧</div>
+
+    <!-- SẢN PHẨM 19: Mẫu Tạp Trơn Đóng Rồng -->
+    <section class="product">
+
+        <img src="tap-tron-dong-rong.jpg" alt="Mẫu Tạp Trơn Đóng Rồng">
+
+        <div class="details">
+
+            <h2>Mẫu Tạp Trơn Đóng Rồng</h2>
+
+            <p>Màu: Vàng, Đỏ</p>
+
+            <p>Chất liệu: Gỗ Dầu</p>
+
+            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
+
+            <p class="price">GIÁ: 6.300.000 Đ</p>
+
+        </div>
+
+    </section>
+
+    <div class="ornament">❧ ❦ ❧</div>
+
+    <!-- SẢN PHẨM 20: Mẫu Tạp Trạm Nhỏ -->
+    <section class="product">
+
+        <img src="tap-tram-nho.jpg" alt="Mẫu Tạp Trạm Nhỏ">
+
+        <div class="details">
+
+            <h2>Mẫu Tạp Trạm Nhỏ</h2>
+
+            <p>Màu: Vàng, Đỏ</p>
+
+            <p>Chất liệu: Gỗ Dầu</p>
+
+            <p>Kích thước: Cao 1m - Ngang/Dài chưa cập nhật</p>
+
+            <p class="price">GIÁ: 6.000.000 Đ</p>
+
+        </div>
+
+    </section>
+
+    <div class="ornament">❧ ❦ ❧</div>
+
+    <!-- SẢN PHẨM 21: Mẫu Singapore Trạm -->
+    <section class="product">
+
+        <img src="singapore-tram.jpg" alt="Mẫu Singapore Trạm">
+
+        <div class="details">
+
+            <h2>Mẫu Singapore Trạm</h2>
 
             <p>Màu: Vàng, Nho, Sơn Mài</p>
 
             <p>Chất liệu: Gỗ công nghiệp MDF</p>
 
-            <p>Kích thước: Cao 1m05 - Ngang 76cm - Dài 2m08</p>
+            <p>Kích thước: Chưa cập nhật</p>
 
-            <p>Nắp: Nắp 3 múi tròn</p>
-
-            <p class="price">GIÁ: 3.700.000 Đ</p>
+            <p class="price">GIÁ: 5.100.000 Đ</p>
 
         </div>
 
@@ -628,112 +906,7 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 14 -->
-    <section class="product">
-
-        <img src="trung-tranh-cong-giao.jpg" alt="Mẫu Trung Dán Tranh Công Giáo">
-
-        <div class="details">
-
-            <h2>Mẫu Trung Dán Tranh Công Giáo</h2>
-
-            <p>Màu: Nho, Trắng</p>
-
-            <p>Chất liệu: Gỗ công nghiệp MDF</p>
-
-            <p>Kích thước: Cao 1m05 - Ngang 76cm - Dài 2m08</p>
-
-            <p>Nắp: Nắp 3 múi tròn</p>
-
-            <p class="price">GIÁ: 3.300.000 Đ</p>
-
-        </div>
-
-    </section>
-
-    <div class="ornament">❧ ❦ ❧</div>
-
-
-    <!-- SẢN PHẨM 15 -->
-    <section class="product">
-
-        <img src="dai-dong-rong-phung.jpg" alt="Mẫu Đại Đóng Rồng Phụng">
-
-        <div class="details">
-
-            <h2>Mẫu Đại Đóng Rồng Phụng</h2>
-
-            <p>Màu: Vàng, Nho, Sơn Mài, Đỏ Đen</p>
-
-            <p>Chất liệu: Gỗ công nghiệp MDF</p>
-
-            <p>Kích thước: Cao 1m15 - Ngang 80cm - Dài 2m08</p>
-
-            <p>Nắp: Nắp 3 múi tròn</p>
-
-            <p class="price">GIÁ: 3.400.000 Đ</p>
-
-        </div>
-
-    </section>
-
-    <div class="ornament">❧ ❦ ❧</div>
-
-
-    <!-- SẢN PHẨM 16 -->
-    <section class="product">
-
-        <img src="dai-can.jpg" alt="Mẫu Đại Cẩn">
-
-        <div class="details">
-
-            <h2>Mẫu Đại Cẩn</h2>
-
-            <p>Màu: Vàng, Nho, Sơn Mài, Đỏ Đen</p>
-
-            <p>Chất liệu: Gỗ công nghiệp MDF</p>
-
-            <p>Kích thước: Cao 1m15 - Ngang 80cm - Dài 2m08</p>
-
-            <p>Nắp: Nắp 3 múi tròn</p>
-
-            <p class="price">GIÁ: 3.600.000 Đ</p>
-
-        </div>
-
-    </section>
-
-    <div class="ornament">❧ ❦ ❧</div>
-
-
-    <!-- SẢN PHẨM 17 -->
-    <section class="product">
-
-        <img src="dai-tram.jpg" alt="Mẫu Đại Trạm">
-
-        <div class="details">
-
-            <h2>Mẫu Đại Trạm</h2>
-
-            <p>Màu: Vàng, Nho, Sơn Mài, Đỏ Đen</p>
-
-            <p>Chất liệu: Gỗ công nghiệp MDF</p>
-
-            <p>Kích thước: Cao 1m15 - Ngang 80cm - Dài 2m08</p>
-
-            <p>Nắp: Nắp 3 múi tròn</p>
-
-            <p class="price">GIÁ: 4.100.000 Đ</p>
-
-        </div>
-
-    </section>
-
-    <div class="ornament">❧ ❦ ❧</div>
-
-
-    <!-- SẢN PHẨM 18 -->
+    <!-- SẢN PHẨM 22: Mẫu Bầu Đóng Phù Điêu -->
     <section class="product">
 
         <img src="bau-dong-phu-dieu.jpg" alt="Mẫu Bầu Đóng Phù Điêu">
@@ -758,34 +931,7 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 19 -->
-    <section class="product">
-
-        <img src="bau-can.jpg" alt="Mẫu Bầu Cẩn">
-
-        <div class="details">
-
-            <h2>Mẫu Bầu Cẩn</h2>
-
-            <p>Màu: Vàng, Nho, Sơn Mài, Đỏ Đen</p>
-
-            <p>Chất liệu: Gỗ công nghiệp MDF</p>
-
-            <p>Kích thước: Cao 1m05 - Ngang 76cm - Dài 2m07</p>
-
-            <p>Nắp: Nắp 3 múi tròn</p>
-
-            <p class="price">GIÁ: 4.500.000 Đ</p>
-
-        </div>
-
-    </section>
-
-    <div class="ornament">❧ ❦ ❧</div>
-
-
-    <!-- SẢN PHẨM 20 -->
+    <!-- SẢN PHẨM 23: Mẫu Đại Trạm Phun -->
     <section class="product">
 
         <img src="dai-tram-phun.jpg" alt="Mẫu Đại Trạm Phun">
@@ -810,8 +956,7 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 21 -->
+    <!-- SẢN PHẨM 24: Mẫu Móng Bò -->
     <section class="product">
 
         <img src="mong-bo.jpg" alt="Mẫu Móng Bò">
@@ -836,23 +981,24 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 22 -->
+    <!-- SẢN PHẨM 25: Mẫu Bầu Cẩn -->
     <section class="product">
 
-        <img src="singapore-tram.jpg" alt="Mẫu Singapore Trạm">
+        <img src="bau-can.jpg" alt="Mẫu Bầu Cẩn">
 
         <div class="details">
 
-            <h2>Mẫu Singapore Trạm</h2>
+            <h2>Mẫu Bầu Cẩn</h2>
 
-            <p>Màu: Vàng, Nho, Sơn Mài</p>
+            <p>Màu: Vàng, Nho, Sơn Mài, Đỏ Đen</p>
 
             <p>Chất liệu: Gỗ công nghiệp MDF</p>
 
-            <p>Kích thước: Chưa cập nhật</p>
+            <p>Kích thước: Cao 1m05 - Ngang 76cm - Dài 2m07</p>
 
-            <p class="price">GIÁ: 5.100.000 Đ</p>
+            <p>Nắp: Nắp 3 múi tròn</p>
+
+            <p class="price">GIÁ: 4.500.000 Đ</p>
 
         </div>
 
@@ -860,8 +1006,7 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 23 -->
+    <!-- SẢN PHẨM 26: Mẫu Singapore Cẩn -->
     <section class="product">
 
         <img src="singapore-can.jpg" alt="Mẫu Singapore Cẩn">
@@ -884,23 +1029,24 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 24 -->
+    <!-- SẢN PHẨM 27: Mẫu Đại Trạm -->
     <section class="product">
 
-        <img src="tap-tram-nho.jpg" alt="Mẫu Tạp Trạm Nhỏ">
+        <img src="dai-tram.jpg" alt="Mẫu Đại Trạm">
 
         <div class="details">
 
-            <h2>Mẫu Tạp Trạm Nhỏ</h2>
+            <h2>Mẫu Đại Trạm</h2>
 
-            <p>Màu: Vàng, Đỏ</p>
+            <p>Màu: Vàng, Nho, Sơn Mài, Đỏ Đen</p>
 
-            <p>Chất liệu: Gỗ Dầu</p>
+            <p>Chất liệu: Gỗ công nghiệp MDF</p>
 
-            <p>Kích thước: Cao 1m - Ngang/Dài chưa cập nhật</p>
+            <p>Kích thước: Cao 1m15 - Ngang 80cm - Dài 2m08</p>
 
-            <p class="price">GIÁ: 6.000.000 Đ</p>
+            <p>Nắp: Nắp 3 múi tròn</p>
+
+            <p class="price">GIÁ: 4.100.000 Đ</p>
 
         </div>
 
@@ -908,23 +1054,24 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 25 -->
+    <!-- SẢN PHẨM 28: Mẫu Trung Trạm -->
     <section class="product">
 
-        <img src="tap-tram-net.jpg" alt="Mẫu Tạp Trạm Nét">
+        <img src="trung-tram.jpg" alt="Mẫu Trung Trạm">
 
         <div class="details">
 
-            <h2>Mẫu Tạp Trạm Nét</h2>
+            <h2>Mẫu Trung Trạm</h2>
 
-            <p>Màu: Vàng, Đỏ</p>
+            <p>Màu: Vàng, Nho, Sơn Mài</p>
 
-            <p>Chất liệu: Gỗ Dầu</p>
+            <p>Chất liệu: Gỗ công nghiệp MDF</p>
 
-            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
+            <p>Kích thước: Cao 1m05 - Ngang 76cm - Dài 2m08</p>
 
-            <p class="price">GIÁ: 6.800.000 Đ</p>
+            <p>Nắp: Nắp 3 múi tròn</p>
+
+            <p class="price">GIÁ: 3.700.000 Đ</p>
 
         </div>
 
@@ -932,23 +1079,24 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 26 -->
+    <!-- SẢN PHẨM 29: Mẫu Đại Cẩn -->
     <section class="product">
 
-        <img src="tap-can-ran.jpg" alt="Mẫu Tạp Cẩn Rán">
+        <img src="dai-can.jpg" alt="Mẫu Đại Cẩn">
 
         <div class="details">
 
-            <h2>Mẫu Tạp Cẩn Rán</h2>
+            <h2>Mẫu Đại Cẩn</h2>
 
-            <p>Màu: Vàng, Đỏ</p>
+            <p>Màu: Vàng, Nho, Sơn Mài, Đỏ Đen</p>
 
-            <p>Chất liệu: Gỗ Dầu</p>
+            <p>Chất liệu: Gỗ công nghiệp MDF</p>
 
-            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
+            <p>Kích thước: Cao 1m15 - Ngang 80cm - Dài 2m08</p>
 
-            <p class="price">GIÁ: 6.500.000 Đ</p>
+            <p>Nắp: Nắp 3 múi tròn</p>
+
+            <p class="price">GIÁ: 3.600.000 Đ</p>
 
         </div>
 
@@ -956,23 +1104,24 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 27 -->
+    <!-- SẢN PHẨM 30: Mẫu Đại Đóng Rồng Phụng -->
     <section class="product">
 
-        <img src="tap-tram.jpg" alt="Mẫu Tạp Trạm">
+        <img src="dai-dong-rong-phung.jpg" alt="Mẫu Đại Đóng Rồng Phụng">
 
         <div class="details">
 
-            <h2>Mẫu Tạp Trạm</h2>
+            <h2>Mẫu Đại Đóng Rồng Phụng</h2>
 
-            <p>Màu: Vàng, Đỏ</p>
+            <p>Màu: Vàng, Nho, Sơn Mài, Đỏ Đen</p>
 
-            <p>Chất liệu: Gỗ Dầu</p>
+            <p>Chất liệu: Gỗ công nghiệp MDF</p>
 
-            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
+            <p>Kích thước: Cao 1m15 - Ngang 80cm - Dài 2m08</p>
 
-            <p class="price">GIÁ: 7.500.000 Đ</p>
+            <p>Nắp: Nắp 3 múi tròn</p>
+
+            <p class="price">GIÁ: 3.400.000 Đ</p>
 
         </div>
 
@@ -980,23 +1129,24 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 28 -->
+    <!-- SẢN PHẨM 31: Mẫu Trung Cẩn -->
     <section class="product">
 
-        <img src="tap-tron-dong-rong.jpg" alt="Mẫu Tạp Trơn Đóng Rồng">
+        <img src="trung-can.jpg" alt="Mẫu Trung Cẩn">
 
         <div class="details">
 
-            <h2>Mẫu Tạp Trơn Đóng Rồng</h2>
+            <h2>Mẫu Trung Cẩn</h2>
 
-            <p>Màu: Vàng, Đỏ</p>
+            <p>Màu: Vàng, Nho, Sơn Mài, Đỏ Đen</p>
 
-            <p>Chất liệu: Gỗ Dầu</p>
+            <p>Chất liệu: Gỗ công nghiệp MDF</p>
 
-            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
+            <p>Kích thước: Cao 1m05 - Ngang 76cm - Dài 2m08</p>
 
-            <p class="price">GIÁ: 6.300.000 Đ</p>
+            <p>Nắp: Nắp 3 múi tròn</p>
+
+            <p class="price">GIÁ: 3.300.000 Đ</p>
 
         </div>
 
@@ -1004,23 +1154,24 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 29 -->
+    <!-- SẢN PHẨM 32: Mẫu Trung Dán Tranh Công Giáo -->
     <section class="product">
 
-        <img src="tap-tram-1m10.jpg" alt="Mẫu Tạp Trạm 1m10">
+        <img src="trung-tranh-cong-giao.jpg" alt="Mẫu Trung Dán Tranh Công Giáo">
 
         <div class="details">
 
-            <h2>Mẫu Tạp Trạm 1m10</h2>
+            <h2>Mẫu Trung Dán Tranh Công Giáo</h2>
 
-            <p>Màu: Vàng, Đỏ</p>
+            <p>Màu: Nho, Trắng</p>
 
-            <p>Chất liệu: Gỗ Dầu</p>
+            <p>Chất liệu: Gỗ công nghiệp MDF</p>
 
-            <p>Kích thước: Cao 1m10 - Ngang 80cm - Dài 2m08</p>
+            <p>Kích thước: Cao 1m05 - Ngang 76cm - Dài 2m08</p>
 
-            <p class="price">GIÁ: 7.200.000 Đ</p>
+            <p>Nắp: Nắp 3 múi tròn</p>
+
+            <p class="price">GIÁ: 3.300.000 Đ</p>
 
         </div>
 
@@ -1028,21 +1179,24 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 30 -->
+    <!-- SẢN PHẨM 33: Mẫu 96 Cẩn -->
     <section class="product">
 
-        <img src="xa-cu-tram-nho.jpg" alt="Mẫu Xà Cừ Trạm Nhỏ">
+        <img src="96-can.jpg" alt="Mẫu 96 Cẩn">
 
         <div class="details">
 
-            <h2>Mẫu Xà Cừ Trạm Nhỏ</h2>
+            <h2>Mẫu 96 Cẩn</h2>
 
-            <p>Chất liệu: Gỗ Xà Cừ</p>
+            <p>Màu: Vàng Nho Sơn Mài Đỏ Đen</p>
 
-            <p>Kích thước: Cao 1m - Ngang/Dài chưa cập nhật</p>
+            <p>Chất liệu: Gỗ công nghiệp MDF</p>
 
-            <p class="price">GIÁ: 6.800.000 Đ</p>
+            <p>Kích thước: Cao 98cm - Ngang 78cm - Dài 2m08</p>
+
+            <p>Nắp: Nắp Tròn</p>
+
+            <p class="price">GIÁ: 3.100.000 Đ</p>
 
         </div>
 
@@ -1050,23 +1204,24 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 31 -->
+    <!-- SẢN PHẨM 34: Mẫu 96 Dán Tranh Công Giáo -->
     <section class="product">
 
-        <img src="xa-cu-tron.jpg" alt="Mẫu Xà Cừ Trơn">
+        <img src="96-tranh-cong-giao.jpg" alt="Mẫu 96 Dán Tranh Công Giáo">
 
         <div class="details">
 
-            <h2>Mẫu Xà Cừ Trơn</h2>
+            <h2>Mẫu 96 Dán Tranh Công Giáo</h2>
 
-            <p>Màu: Vàng, Đỏ</p>
+            <p>Màu: Vàng Nho Sơn Mài</p>
 
-            <p>Chất liệu: Gỗ Xà Cừ</p>
+            <p>Chất liệu: Gỗ công nghiệp MDF</p>
 
-            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
+            <p>Kích thước: Cao 98cm - Ngang 78cm - Dài 2m08</p>
 
-            <p class="price">GIÁ: 7.500.000 Đ</p>
+            <p>Nắp: Nắp Tròn</p>
+
+            <p class="price">GIÁ: 3.100.000 Đ</p>
 
         </div>
 
@@ -1074,23 +1229,24 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 32 -->
+    <!-- SẢN PHẨM 35: Mẫu Trung Đóng Rồng -->
     <section class="product">
 
-        <img src="xa-cu-tram.jpg" alt="Mẫu Xà Cừ Trạm">
+        <img src="trung-dong-rong.jpg" alt="Mẫu Trung Đóng Rồng">
 
         <div class="details">
 
-            <h2>Mẫu Xà Cừ Trạm</h2>
+            <h2>Mẫu Trung Đóng Rồng</h2>
 
-            <p>Màu: Vàng, Đỏ</p>
+            <p>Màu: Vàng, Nho, Sơn Mài, Đỏ Đen</p>
 
-            <p>Chất liệu: Gỗ Xà Cừ</p>
+            <p>Chất liệu: Gỗ công nghiệp MDF</p>
 
-            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
+            <p>Kích thước: Cao 1m05 - Ngang 76cm - Dài 2m08</p>
 
-            <p class="price">GIÁ: 8.500.000 Đ</p>
+            <p>Nắp: Nắp 3 múi tròn</p>
+
+            <p class="price">GIÁ: 3.100.000 Đ</p>
 
         </div>
 
@@ -1098,23 +1254,24 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 33 -->
+    <!-- SẢN PHẨM 36: Mẫu 96 Đóng Rồng -->
     <section class="product">
 
-        <img src="xa-cu-tram-tong-do.jpg" alt="Mẫu Xà Cừ Trạm Tông Đồ">
+        <img src="96-dong-rong.jpg" alt="Mẫu 96 Đóng Rồng">
 
         <div class="details">
 
-            <h2>Mẫu Xà Cừ Trạm Tông Đồ</h2>
+            <h2>Mẫu 96 Đóng Rồng</h2>
 
-            <p>Màu: Vàng, Đỏ</p>
+            <p>Màu: Vàng Nho Sơn Mài Đỏ Đen</p>
 
-            <p>Chất liệu: Gỗ Xà Cừ</p>
+            <p>Chất liệu: Gỗ công nghiệp MDF</p>
 
-            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
+            <p>Kích thước: Cao 98cm - Ngang 78cm - Dài 2m08</p>
 
-            <p class="price">GIÁ: 8.500.000 Đ</p>
+            <p>Nắp: Nắp Tròn</p>
+
+            <p class="price">GIÁ: 2.900.000 Đ</p>
 
         </div>
 
@@ -1122,23 +1279,24 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 34 -->
+    <!-- SẢN PHẨM 37: Mẫu Nhỏ 2 Cấp Cẩn -->
     <section class="product">
 
-        <img src="xa-cu-mong-bo.jpg" alt="Mẫu Xà Cừ Móng Bò">
+        <img src="nho-2-cap-can.jpg" alt="Mẫu Nhỏ 2 Cấp Cẩn">
 
         <div class="details">
 
-            <h2>Mẫu Xà Cừ Móng Bò</h2>
+            <h2>Mẫu Nhỏ 2 Cấp Cẩn</h2>
 
-            <p>Màu: Vàng, Đỏ</p>
+            <p>Màu: Vàng Nho Sơn Mài Đỏ Đen</p>
 
-            <p>Chất liệu: Gỗ Xà Cừ</p>
+            <p>Chất liệu: Gỗ công nghiệp MDF</p>
 
-            <p>Kích thước: Cao 1m5 - Ngang 80cm - Dài 2m08</p>
+            <p>Kích thước: Cao 85cm - Ngang 70cm - Dài 2m05</p>
 
-            <p class="price">GIÁ: 7.200.000 Đ</p>
+            <p>Nắp: Nắp Bằng</p>
+
+            <p class="price">GIÁ: 2.700.000 Đ</p>
 
         </div>
 
@@ -1146,23 +1304,24 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 35 -->
+    <!-- SẢN PHẨM 38: Mẫu Nhỏ 2 Cấp Dán Tranh Công Giáo -->
     <section class="product">
 
-        <img src="xa-cu-can-am.jpg" alt="Mẫu Xà Cừ Cẩn Âm">
+        <img src="nho-2-cap-tranh-cong-giao.jpg" alt="Mẫu Nhỏ 2 Cấp Dán Tranh Công Giáo">
 
         <div class="details">
 
-            <h2>Mẫu Xà Cừ Cẩn Âm</h2>
+            <h2>Mẫu Nhỏ 2 Cấp Dán Tranh Công Giáo</h2>
 
-            <p>Màu: Vàng, Đỏ</p>
+            <p>Màu: Trắng</p>
 
-            <p>Chất liệu: Gỗ Xà Cừ</p>
+            <p>Chất liệu: Gỗ công nghiệp MDF</p>
 
-            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
+            <p>Kích thước: Cao 85cm - Ngang 70cm - Dài 2m05</p>
 
-            <p class="price">GIÁ: 9.800.000 Đ</p>
+            <p>Nắp: Nắp Bằng</p>
+
+            <p class="price">GIÁ: 2.700.000 Đ</p>
 
         </div>
 
@@ -1170,21 +1329,24 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 36 -->
+    <!-- SẢN PHẨM 39: Mẫu Nhỏ 1 Cấp Cẩn -->
     <section class="product">
 
-        <img src="sao-tron.jpg" alt="Mẫu Sao Trơn">
+        <img src="nho-1-cap-can.jpg" alt="Mẫu Nhỏ 1 Cấp Cẩn">
 
         <div class="details">
 
-            <h2>Mẫu Sao Trơn</h2>
+            <h2>Mẫu Nhỏ 1 Cấp Cẩn</h2>
 
-            <p>Chất liệu: Gỗ Sao Cát</p>
+            <p>Màu: Vàng Nho Sơn Mài Đỏ Đen</p>
 
-            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
+            <p>Chất liệu: Gỗ công nghiệp MDF</p>
 
-            <p class="price">GIÁ: 10.000.000 Đ</p>
+            <p>Kích thước: Cao 79cm - Ngang 68cm - Dài 2m03</p>
+
+            <p>Nắp: Nắp Bằng</p>
+
+            <p class="price">GIÁ: 2.600.000 Đ</p>
 
         </div>
 
@@ -1192,21 +1354,24 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 37 -->
+    <!-- SẢN PHẨM 40: Mẫu Nhỏ 1 Cấp Dán Tranh Công Giáo -->
     <section class="product">
 
-        <img src="sao-tron-1m10.jpg" alt="Mẫu Sao Trơn 1m10">
+        <img src="nho-1-cap-tranh-cong-giao.jpg" alt="Mẫu Nhỏ 1 Cấp Dán Tranh Công Giáo">
 
         <div class="details">
 
-            <h2>Mẫu Sao Trơn 1m10</h2>
+            <h2>Mẫu Nhỏ 1 Cấp Dán Tranh Công Giáo</h2>
 
-            <p>Chất liệu: Gỗ Sao Cát</p>
+            <p>Màu: Trắng</p>
 
-            <p>Kích thước: Cao 1m10 - Ngang 80cm - Dài 2m08</p>
+            <p>Chất liệu: Gỗ công nghiệp MDF</p>
 
-            <p class="price">GIÁ: 9.700.000 Đ</p>
+            <p>Kích thước: Cao 79cm - Ngang 68cm - Dài 2m03</p>
+
+            <p>Nắp: Nắp Bằng</p>
+
+            <p class="price">GIÁ: 2.600.000 Đ</p>
 
         </div>
 
@@ -1214,21 +1379,24 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 38 -->
+    <!-- SẢN PHẨM 41: Mẫu Nhỏ 2 Cấp Quai -->
     <section class="product">
 
-        <img src="sao-tram.jpg" alt="Mẫu Sao Trạm">
+        <img src="nho-2-cap-quai.jpg" alt="Mẫu Nhỏ 2 Cấp Quai">
 
         <div class="details">
 
-            <h2>Mẫu Sao Trạm</h2>
+            <h2>Mẫu Nhỏ 2 Cấp Quai</h2>
 
-            <p>Chất liệu: Gỗ Sao Cát</p>
+            <p>Màu: Vàng Nho Sơn Mài Đỏ Đen</p>
 
-            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
+            <p>Chất liệu: Gỗ công nghiệp MDF</p>
 
-            <p class="price">GIÁ: 11.000.000 Đ</p>
+            <p>Kích thước: Cao 85cm - Ngang 70cm - Dài 2m05</p>
+
+            <p>Nắp: Nắp Bằng</p>
+
+            <p class="price">GIÁ: 2.500.000 Đ</p>
 
         </div>
 
@@ -1236,21 +1404,24 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 39 -->
+    <!-- SẢN PHẨM 42: Mẫu Nhỏ 1 Cấp Quai -->
     <section class="product">
 
-        <img src="sao-tram-luc-binh.jpg" alt="Mẫu Sao Trạm Lục Bình">
+        <img src="nho-1-cap-quai.jpg" alt="Mẫu Nhỏ 1 Cấp Quai">
 
         <div class="details">
 
-            <h2>Mẫu Sao Trạm Lục Bình</h2>
+            <h2>Mẫu Nhỏ 1 Cấp Quai</h2>
 
-            <p>Chất liệu: Gỗ Sao Cát</p>
+            <p>Màu: Vàng Nho Sơn Mài Đỏ Đen</p>
 
-            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
+            <p>Chất liệu: Gỗ công nghiệp MDF</p>
 
-            <p class="price">GIÁ: 11.000.000 Đ</p>
+            <p>Kích thước: Cao 79cm - Ngang 68cm - Dài 2m03</p>
+
+            <p>Nắp: Nắp Bằng</p>
+
+            <p class="price">GIÁ: 2.400.000 Đ</p>
 
         </div>
 
@@ -1258,87 +1429,24 @@ body, h1, h2, p, span, a, input, button {
 
     <div class="ornament">❧ ❦ ❧</div>
 
-
-    <!-- SẢN PHẨM 40 -->
+    <!-- SẢN PHẨM 43: Mẫu Nhí Quai -->
     <section class="product">
 
-        <img src="cam-xe-tram.jpg" alt="Mẫu Căm Xe Trạm">
+        <img src="nhi-quai.jpg" alt="Mẫu Nhí Quai">
 
         <div class="details">
 
-            <h2>Mẫu Căm Xe Trạm</h2>
+            <h2>Mẫu Nhí Quai</h2>
 
-            <p>Chất liệu: Gỗ Căm Xe</p>
+            <p>Màu: Vàng Nho Sơn Mài</p>
 
-            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
+            <p>Chất liệu: Gỗ công nghiệp MDF</p>
 
-            <p class="price">GIÁ: 13.000.000 Đ</p>
+            <p>Kích thước: Cao 65cm - Ngang 65cm - Dài 2m</p>
 
-        </div>
+            <p>Nắp: Nắp Bằng</p>
 
-    </section>
-
-    <div class="ornament">❧ ❦ ❧</div>
-
-
-    <!-- SẢN PHẨM 41 -->
-    <section class="product">
-
-        <img src="cam-xe-can-am.jpg" alt="Mẫu Căm Xe Cẩn Ân">
-
-        <div class="details">
-
-            <h2>Mẫu Căm Xe Cẩn Ân</h2>
-
-            <p>Chất liệu: Gỗ Căm Xe</p>
-
-            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
-
-            <p class="price">GIÁ: 14.500.000 Đ</p>
-
-        </div>
-
-    </section>
-
-    <div class="ornament">❧ ❦ ❧</div>
-
-
-    <!-- SẢN PHẨM 42 -->
-    <section class="product">
-
-        <img src="huong-tram.jpg" alt="Mẫu Hương Trạm">
-
-        <div class="details">
-
-            <h2>Mẫu Hương Trạm</h2>
-
-            <p>Chất liệu: Gỗ Hương</p>
-
-            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
-
-            <p class="price">GIÁ: 18.800.000 Đ</p>
-
-        </div>
-
-    </section>
-
-    <div class="ornament">❧ ❦ ❧</div>
-
-
-    <!-- SẢN PHẨM 43 -->
-    <section class="product">
-
-        <img src="trai-tram.jpg" alt="Mẫu Trai Trạm">
-
-        <div class="details">
-
-            <h2>Mẫu Trai Trạm</h2>
-
-            <p>Chất liệu: Gỗ Trai</p>
-
-            <p>Kích thước: Cao 1m20 - Ngang 80cm - Dài 2m08</p>
-
-            <p class="price">GIÁ: 19.500.000 Đ</p>
+            <p class="price">GIÁ: 2.000.000 Đ</p>
 
         </div>
 
@@ -1348,4 +1456,3 @@ body, h1, h2, p, span, a, input, button {
 
 </body>
 </html>
-
